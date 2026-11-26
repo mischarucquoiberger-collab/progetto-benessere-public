@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* first script: inside the home's layer, tell the home at once that the form page arrived; until the form's scripts run, remember what the visitor touches and never let the form submit (no answers in the address) */
+(function(d){var f=true;try{f=window.self!==window.top}catch(e){}if(f){d.documentElement.classList.add("bk-framed");try{window.parent.postMessage({type:"pb-book-ready"},location.origin)}catch(e){}}var t=window.__bkTouched={};function m(e){if(e.target&&e.target.name)t[e.target.name]=1}d.addEventListener("input",m,true);d.addEventListener("change",m,true);d.addEventListener("submit",function(e){e.preventDefault()},true)})(document)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="index,follow">
+<title>Book an appointment | Progetto Benessere Milano</title>
+<meta name="description" content="Ask Progetto Benessere in Milan for an appointment: pick treatments, days and time, then send the request by Instagram or phone.">
+<link rel="icon" href="/favicons/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="/book/">
+<link rel="alternate" hreflang="it" href="/fr/book/">
+<link rel="preload" href="/fonts/Essentielle-Regular_Web.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/book/assets/step-form.css">
+<link rel="stylesheet" href="/book/assets/book.css">
+<noscript><style>.step-form{display:none}.bk-nojs[hidden]{display:block}</style></noscript>
+<script defer src="/book/assets/vendor/gsap.min.js"></script>
+<script defer src="/book/assets/vendor/SplitText.min.js"></script>
+<script defer src="/book/assets/vendor/CustomEase.min.js"></script>
+<script defer src="/book/assets/step-form.js"></script>
+<script defer src="/book/assets/book.js"></script>
+</head>
+<body class="bk">
+<header class="bk-header">
+  <a class="bk-close" href="/" target="_top" aria-label="Back to the home page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+  <a class="bk-brand" href="/" target="_top" aria-label="Progetto Benessere"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 74 20" role="img" aria-label="Progetto Benessere" class="bk-logo"><text x="37" y="12.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.8" font-weight="400" letter-spacing="0.05">PROGETTO</text><text x="37" y="19" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="4.4" font-weight="500" letter-spacing="1.5">BENESSERE</text></svg></a>
+  <div class="bk-header__right">
+    <button type="button" class="bk-restart" data-bk-restart hidden>Start again</button>
+    <nav class="bk-lang" aria-label="Language"><span aria-current="true">EN</span><span aria-hidden="true">|</span><a href="/fr/book/" hreflang="it" lang="it" aria-label="Italiano" data-bk-lang>IT</a></nav>
+  </div>
+</header>
+<main class="bk-main">
+<h1 class="bk-vh">Book an appointment</h1>
+<div class="bk-nojs" data-bk-nojs hidden><p>This form needs JavaScript. You can still reach us: <a href="tel:+393397685944">call 339 768 5944</a> or <a href="https://ig.me/m/progettobenessere_milano" target="_blank" rel="noopener noreferrer">write to us on Instagram</a>.</p></div>
+<div data-step-form-init class="step-form">
+  <form name="appointment-request" aria-label="Book an appointment" class="step-form__form">
+    <div class="step-form__layout">
+      <div class="step-form__stage">
+        <div data-step-form-step="Name" role="group" class="step-form__step">
+          <div class="step-form__head">
+            <h2 data-step-form-question class="step-form__question">Hello. What should we call you?</h2>
+          </div>
+          <div data-step-form-reveal class="step-form__field">
+            <input autocomplete="given-name" name="name" pattern=".*\S.*" placeholder="Type your name" type="text" required maxlength="60" class="step-form__input">
+            <button data-step-form-next type="button" aria-label="Next question" class="step-form__arrow">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="step-form__arrow-icon"><path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </button>
+          </div>
+          <p class="bk-alert" data-bk-name-alert role="alert"></p>
+        </div>
+        <div data-step-form-step="Treatment" data-validate role="group" class="step-form__step">
+          <div class="step-form__head">
+            <h2 data-step-form-question class="step-form__question"><span>Nice to meet you</span><span class="bk-name" data-bk-name>, </span><span data-step-form-answer="name"></span><span>. Which treatment are you interested in?</span></h2>
+            <p data-step-form-reveal class="step-form__description">Choose one or more.</p>
+          </div>
+          <div data-step-form-reveal data-radiocheck-group min="1" class="step-form__choices bk-treatments">
+            <label class="step-form__choice">
+              <input type="checkbox" autocomplete="off" name="treatment-treatment-1" value="treatment-1" class="step-form__choice-input">
+              <span data-step-form-key class="step-form__key">A</span>
+              <span class="step-form__choice-label">Treatment 1</span>
+            </label>
+            <label class="step-form__choice">
+              <input type="checkbox" autocomplete="off" name="treatment-treatment-2" value="treatment-2" class="step-form__choice-input">
+              <span data-step-form-key class="step-form__key">B</span>
+              <span class="step-form__choice-label">Treatment 2</span>
+            </label>
+            <label class="step-form__choice">
+              <input type="checkbox" autocomplete="off" name="treatment-treatment-3" value="treatment-3" class="step-form__choice-input">
+              <span data-step-form-key class="step-form__key">C</span>
+              <span class="step-form__choice-label">Treatment 3</span>
+            </label>
+            <label class="step-form__choice">
+              <input type="checkbox" autocomplete="off" name="treatment-treatment-4" value="treatment-4" class="step-form__choice-input">
+              <span data-step-form-key class="step-form__key">D</span>
+              <span class="step-form__choice-label">Treatment 4</span>
+            </label>
+            <label class="step-form__choice">
+              <input type="checkbox" autocomplete="off" name="treatment-treatment-5" value="treatment-5" class="step-form__choice-input">
+              <span data-step-form-key class="step-form__key">E</span>
+              <span class="step-form__choice-label">Treatment 5</span>
+            </label>
+            <label class="step-form__choice">
+              <input type="checkbox" autocomplete="off" name="treatment-treatment-6" value="treatment-6" class="step-form__choice-input">
+              <span data-step-form-key class="step-form__key">F</span>
+              <span class="step-form__choice-label">Treatment 6</span>
+            </label>
+            <label class="step-form__choice">
+              <input type="checkbox" autocomplete="off" name="treatment-consultation" value="consultation" class="step-form__choice-input">
+              <span data-step-form-key class="step-form__key">G</span>
+              <span class="step-form__choice-label" data-bk-sub="Not sure where to start?">First consultation</span>
+            </label>
+          </div>
+          <p class="bk-alert" data-bk-treatment-alert role="alert"></p>
+          <div data-step-form-reveal class="step-form__actions">
+            <button data-step-form-next type="button" class="step-form__button">Next</button>
+            <button data-step-form-prev type="button" class="step-form__back">Back</button>
+          </div>
+        </div>
+        <div data-step-form-step="Days" data-validate role="group" class="step-form__step">
+          <div class="step-form__head">
+            <h2 data-step-form-question class="step-form__question">Which days suit you?</h2>
+            <p data-step-form-reveal class="step-form__description">We are open Monday <span class="bk-nowrap">10:00–19:30</span>, Tuesday to Friday <span class="bk-nowrap">9:30–19:30</span>, Saturday <span class="bk-nowrap">9:00–16:00</span>.</p>
+          </div>
+          <div data-step-form-reveal data-radiocheck-group min="1" class="step-form__choices">
+            <label class="step-form__choice">
+              <input type="checkbox" autocomplete="off" name="day-lunedi" value="Lunedì" class="step-form__choice-input">
+              <span data-step-form-key class="step-form__key">A</span>
+              <span class="step-form__choice-label">Monday</span>
+            </label>
+            <label class="step-form__choice">
+              <input type="checkbox" autocomplete="off" name="day-martedi" value="Martedì" class="step-form__choice-input">
+              <span data-step-form-key class="step-form__key">B</span>
+              <span class="step-form__choice-label">Tuesday</span>
+            </label>
+            <label class="step-form__choice">
+              <input type="checkbox" autocomplete="off" name="day-mercoledi" value="Mercoledì" class="step-form__choice-input">
+              <span data-step-form-key class="step-form__key">C</span>
+              <span class="step-form__choice-label">Wednesday</span>
+            </label>
+            <label class="step-form__choice">
+              <input type="checkbox" autocomplete="off" name="day-giovedi" value="Giovedì" class="step-form__choice-input">
+              <span data-step-form-key class="step-form__key">D</span>
+              <span class="step-form__choice-label">Thursday</span>
+            </label>
+            <label class="step-form__choice">
+              <input type="checkbox" autocomplete="off" name="day-venerdi" value="Venerdì" class="step-form__choice-input">
+              <span data-step-form-key class="step-form__key">E</span>
+              <span class="step-form__choice-label">Friday</span>
+            </label>
+            <label class="step-form__choice">
+              <input type="checkbox" autocomplete="off" name="day-sabato" value="Sabato" class="step-form__choice-input">
+              <span data-step-form-key class="step-form__key">F</span>
+              <span class="step-form__choice-label">Saturday</span>
+            </label>
+          </div>
+          <p class="bk-alert" data-bk-days-alert role="alert"></p>
+          <div data-step-form-reveal class="step-form__actions">
+            <button data-step-form-next type="button" class="step-form__button">Next</button>
+            <button data-step-form-prev type="button" class="step-form__back">Back</button>
+          </div>
+        </div>
+        <div data-step-form-step="Time" role="group" class="step-form__step">
+          <div class="step-form__head">
+            <h2 data-step-form-question class="step-form__question">What time of day?</h2>
+          </div>
+          <div data-step-form-reveal class="step-form__choices">
+            <label class="step-form__choice">
+              <input type="radio" autocomplete="off" name="time" required value="Mattina" class="step-form__choice-input">
+              <span data-step-form-key class="step-form__key">A</span>
+              <span class="step-form__choice-label">Morning</span>
+            </label>
+            <label class="step-form__choice">
+              <input type="radio" autocomplete="off" name="time" required value="Pausa pranzo" class="step-form__choice-input">
+              <span data-step-form-key class="step-form__key">B</span>
+              <span class="step-form__choice-label">Lunchtime</span>
+            </label>
+            <label class="step-form__choice">
+              <input type="radio" autocomplete="off" name="time" required value="Pomeriggio" class="step-form__choice-input">
+              <span data-step-form-key class="step-form__key">C</span>
+              <span class="step-form__choice-label">Afternoon</span>
+            </label>
+            <label class="step-form__choice">
+              <input type="radio" autocomplete="off" name="time" required value="Indifferente" class="step-form__choice-input">
+              <span data-step-form-key class="step-form__key">D</span>
+              <span class="step-form__choice-label">Any time</span>
+            </label>
+          </div>
+          <p class="bk-alert" data-bk-time-alert role="alert"></p>
+          <div data-step-form-reveal class="step-form__actions">
+            <button data-step-form-next type="button" class="step-form__button">Next</button>
+            <button data-step-form-prev type="button" class="step-form__back">Back</button>
+          </div>
+        </div>
+        <div data-step-form-step="Phone" role="group" class="step-form__step">
+          <div class="step-form__head">
+            <h2 data-step-form-question class="step-form__question"><span>Where can we reach you</span><span class="bk-name" data-bk-name>, </span><span data-step-form-answer="name"></span><span>?</span></h2>
+          </div>
+          <div data-step-form-reveal class="step-form__field">
+            <input autocomplete="tel" inputmode="tel" name="phone" placeholder="Your phone number" type="tel" required pattern="[\s\+\(\)\.\/\-]*(?:[0-9][\s\+\(\)\.\/\-]*){6,15}" maxlength="28" aria-describedby="bk-phone-hint" class="step-form__input">
+            <button data-step-form-next type="button" aria-label="Next question" class="step-form__arrow">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="step-form__arrow-icon"><path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </button>
+          </div>
+          <p data-step-form-reveal class="step-form__description bk-hint" id="bk-phone-hint">Digits, spaces and + are fine.</p>
+          <div data-step-form-reveal class="step-form__actions">
+            <button data-step-form-prev type="button" class="step-form__back">Back</button>
+          </div>
+        </div>
+        <div data-step-form-step="Notes" role="group" class="step-form__step">
+          <div class="step-form__head">
+            <h2 data-step-form-question class="step-form__question">Anything we should know?</h2>
+          </div>
+          <div data-step-form-reveal class="step-form__field">
+            <input name="notes" placeholder="Optional" type="text" maxlength="300" autocomplete="off" aria-describedby="bk-notes-count" class="step-form__input">
+            <button data-step-form-next type="button" aria-label="Next question" class="step-form__arrow">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="step-form__arrow-icon"><path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </button>
+          </div>
+          <p class="step-form__description bk-hint bk-count" id="bk-notes-count" data-bk-count></p>
+          <div data-step-form-reveal class="step-form__actions">
+            <button data-step-form-prev type="button" class="step-form__back">Back</button>
+          </div>
+        </div>
+        <div data-step-form-step role="group" class="step-form__step">
+          <div class="step-form__head">
+            <h2 data-step-form-question class="step-form__question"><span>That’s everything</span><span class="bk-name" data-bk-name>, </span><span data-step-form-answer="name"></span><span>. Check your receipt and send it over.</span></h2>
+          </div>
+          <div data-step-form-reveal class="step-form__actions bk-actions">
+            <button type="submit" class="step-form__button">Copy and open Instagram</button>
+            <a class="step-form__back bk-link" href="tel:+393397685944">Call 339 768 5944</a>
+            <button type="button" class="step-form__back" data-bk-share hidden>Share…</button>
+            <button data-step-form-prev type="button" class="step-form__back">Back</button>
+          </div>
+          <div data-step-form-reveal class="bk-after">
+            <p class="step-form__description bk-copied" data-bk-copied role="status" aria-live="polite"></p>
+            <pre class="bk-message" data-bk-message tabindex="0" role="region" aria-label="Your message to the studio (in Italian)"></pre>
+            <p class="step-form__description bk-honest bk-why">The message is in Italian, so the studio can read it straight away.</p>
+            <p class="step-form__description bk-honest">Nothing is sent from this page: your request goes out only when you paste it or call. The studio confirms the day and time.</p>
+          </div>
+        </div>
+      </div>
+      <div class="step-form__receipt">
+        <div class="bk-studio">
+          <p class="step-form__receipt-label">Progetto Benessere</p>
+          <p class="step-form__receipt-label">Corso di Porta Nuova 2, Milan</p>
+        </div>
+        <div class="step-form__receipt-head">
+          <p class="step-form__receipt-label">Your request</p>
+          <p class="step-form__receipt-label"><span>Step </span><span data-step-form-current>01</span><span>/</span><span data-step-form-total>07</span></p>
+        </div>
+        <ol class="step-form__list">
+          <li data-step-form-line class="step-form__line">
+            <button data-step-form-line-button type="button" class="step-form__line-button">
+              <span data-step-form-line-label class="step-form__line-label">Name</span>
+              <span class="step-form__line-dots"></span>
+              <span data-step-form-line-value class="step-form__line-value">—</span>
+            </button>
+          </li>
+        </ol>
+        <div class="step-form__receipt-foot">
+          <div class="step-form__barcode"></div>
+          <p class="step-form__receipt-label" data-bk-opened>&nbsp;</p>
+          <p class="step-form__receipt-label">©2026 Progetto Benessere</p>
+        </div>
+        <div class="bk-stamp" data-bk-stamp aria-hidden="true"><span>READY</span></div>
+      </div>
+    </div>
+  </form>
+  <p class="bk-vh" data-bk-live aria-live="polite" aria-atomic="true"></p>
+  <p class="bk-vh" data-bk-count-live aria-live="polite" aria-atomic="true"></p>
+</div>
+</main>
+<footer class="bk-footer"><p>Progetto Benessere S.n.c., Corso di Porta Nuova 2, 20121 Milano. VAT 06088840969.</p></footer>
+<script>/* the form's scripts did not run (a file failed): the notice with the phone and Instagram instead of a dead form */
+addEventListener("load",function(){var r=document.querySelector("[data-step-form-init]"),n=document.querySelector("[data-bk-nojs]");if(!n||(window.__bkReady&&r&&r.querySelector("[data-step-form-status]")))return;n.hidden=false;if(r)r.hidden=true})</script>
+</body>
+</html>

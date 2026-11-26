@@ -1,0 +1,1 @@
+import{I as e,p as t,u as n}from"./DOTkGBt1.js";var r={xmlns:`http://www.w3.org/2000/svg`,fill:`none`,viewBox:`0 0 8 8`};function i(i,a){return e(),t(`svg`,r,[...a[0]||=[n(`path`,{stroke:`currentColor`,"stroke-linecap":`round`,"stroke-linejoin":`round`,"stroke-width":`1.1`,d:`m1 7 6-6m0 4.5V1H2.5`},null,-1)]])}var a={render:i};export{a as t};

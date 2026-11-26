@@ -1,0 +1,1 @@
+import{I as e,p as t,u as n}from"./DOTkGBt1.js";var r={xmlns:`http://www.w3.org/2000/svg`,fill:`currentColor`,viewBox:`0 0 320 47`};function i(i,a){return e(),t(`svg`,r,[])}var a={render:i};export{a as t};

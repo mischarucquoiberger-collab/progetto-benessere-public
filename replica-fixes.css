@@ -1,0 +1,511 @@
+/* Keep the original layout; reserve room for the menu close/home control on narrow phones. */
+@media (max-width: 360px) {
+  .nav-aside__title {
+    font-size: 1.6rem;
+    line-height: 1.1;
+    max-width: calc(100% - 5.2rem);
+    margin-left: 5.2rem;
+    margin-right: 0;
+    padding-right: 0;
+    text-align: center;
+  }
+}
+
+/* Home card: under the video, show the first frame of the new loop instead of the old films' stills
+   (they flashed before the video started and stayed for visitors with "reduce motion"). */
+.home-documentaries__fig > .base-image {
+  background: #000 url(/images/home/pb-loop-cover.jpg) center / cover no-repeat;
+}
+.home-documentaries__fig > .base-image img { opacity: 0 !important; }
+
+/* ---- Home cards (2026-11-26) -------------------------------------------------------------- */
+/* Top card: only the title "Book an appointment" and the call button over the video. */
+.home-documentaries__eyebrow,
+.home-documentaries__films { display: none !important; }
+
+/* Narrow phones: the longer pill label and the two progress bars no longer fit on one row. */
+@media (max-width: 420px) {
+  .home-cards .home-documentaries .home-documentaries__bottom { flex-wrap: wrap !important; row-gap: 1.2rem !important; }
+  .home-cards .home-documentaries .home-documentaries__bottom > .btn { flex: 0 0 auto !important; white-space: nowrap; }
+  .home-cards .home-documentaries .home-documentaries__progress { flex: 1 0 100% !important; width: 100% !important; max-width: none !important; }
+}
+
+/* Fetch the video cover early (replaces the <link rel=preload> the browsers flagged as unused). */
+.home::before {
+  content: url(/images/home/pb-loop-cover.jpg);
+  position: absolute;
+  width: 0; height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Bottom card: "the menu in miniature, alive" - one big control that opens the chapters menu.
+   Without replica-scope.js it stays a plain card (title, text, pill link). */
+.home-louvre {
+  position: relative;
+  overflow: hidden;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  text-align: left !important;
+  row-gap: 1.2rem !important;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (min-width: 1024px) { .home-louvre { row-gap: .833333vw !important; } }
+.home-louvre__fig { display: none !important; }
+.home-louvre__text {
+  position: relative;
+  align-items: flex-start !important;
+  text-align: left;
+  padding-right: 54px;                        /* clear of the plus */
+}
+.home-louvre__title {
+  font-size: max(28px, 2.6vw) !important;
+  line-height: .95 !important;
+  letter-spacing: 0 !important;
+}
+@media (max-width: 767.98px) { .home-louvre__title { font-size: 32px !important; } }
+
+.home-louvre[data-mini] { cursor: pointer; }
+.home-louvre[data-mini] .home-louvre__copy,
+.home-louvre[data-mini] .home-louvre__text > .btn { display: none !important; }
+.home-louvre[data-mini] .home-louvre__text { pointer-events: none; }
+.home-louvre:focus { outline: none; }
+.home-louvre:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.home-louvre__plus {
+  position: absolute;
+  top: 2.4rem; right: 2.4rem;
+  width: 42px; height: 42px;
+  border: 1px solid #000;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform .8s cubic-bezier(.22, 1, .36, 1);
+}
+@media (min-width: 1024px) { .home-louvre__plus { top: 1.66667vw; right: 1.66667vw; } }
+.home-louvre__plus::before,
+.home-louvre__plus::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 12px; height: 1px;
+  margin: -.5px 0 0 -6px;
+  background: #000;
+}
+.home-louvre__plus::after { transform: rotate(90deg); }
+
+.home-louvre__mini {
+  display: flex;
+  column-gap: 6px;
+  height: 14rem;
+  flex-shrink: 0;
+}
+@media (min-width: 1024px) { .home-louvre__mini { height: 10.8333vw; } }
+.home-louvre__slice {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #cfc8c1;
+  transform: translateZ(0);
+  transition: flex-grow .8s cubic-bezier(.22, 1, .36, 1), opacity .8s cubic-bezier(.22, 1, .36, 1);
+}
+.home-louvre__slice img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 1.2s cubic-bezier(.22, 1, .36, 1);
+}
+.home-louvre__slice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.62) 0%, rgba(0,0,0,.18) 34%, rgba(0,0,0,0) 58%);
+  pointer-events: none;
+}
+.home-louvre__cap {
+  position: absolute;
+  z-index: 1;
+  left: 9px; right: 6px; bottom: 9px;
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.home-louvre__word {
+  display: block;
+  margin-bottom: 4px;
+  font-family: RoyaleWeb, serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: .02em;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .6s cubic-bezier(.22, 1, .36, 1), transform .8s cubic-bezier(.22, 1, .36, 1);
+}
+.home-louvre__num {
+  display: block;
+  font-family: EssentielleWeb, sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1;
+}
+.home-louvre__mini.is-live .home-louvre__slice { opacity: .82; }
+.home-louvre__mini.is-live .home-louvre__slice.is-active { flex-grow: 2.6; opacity: 1; }
+.home-louvre__slice.is-active img { transform: scale(1); }
+.home-louvre__slice.is-active .home-louvre__word { opacity: 1; transform: none; transition-delay: .15s, .15s; }
+@media (hover: hover) and (pointer: fine) {
+  .home-louvre[data-mini]:hover .home-louvre__plus { transform: rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-louvre__slice, .home-louvre__slice img, .home-louvre__word, .home-louvre__plus { transition: none !important; }
+  .home-louvre__mini .home-louvre__slice { flex-grow: 1 !important; opacity: 1 !important; }
+  .home-louvre__slice img { transform: none !important; }
+  .home-louvre__word { opacity: 0 !important; }
+  .home-louvre[data-mini]:hover .home-louvre__plus { transform: none; }
+}
+
+/* Booking overlay (replica-scope.js): the appointment page in an iframe above the home, rising from below. */
+.rs-book {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: #eae6e2;
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .45s cubic-bezier(.22, 1, .36, 1);
+  overscroll-behavior: contain;
+}
+.rs-book.is-in {
+  transform: translateY(0);
+  opacity: 1;
+  transition-duration: .6s;
+}
+.rs-book__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #eae6e2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rs-book, .rs-book.is-in { transition: none; }
+}
+
+/* menu-it:start */
+/* menu-it:end */
+
+/* Menu card, phones up to 400px (2026-11-26 last fixes): the wide slice's word must fit inside the slice. */
+@media (max-width: 400px) {
+  .home-louvre__cap { left: 6px; right: 4px; }
+  .home-louvre__word { font-size: 11px; letter-spacing: 0; }
+  .home-louvre__mini.is-live .home-louvre__slice.is-active { flex-grow: 3.2; }
+}
+
+/* Top card: ONE progress line that runs for the length of the clip (owner, 2026-11-26 10:01).
+   The app keeps one bar per slide; both slides play the same clip, so only the active bar is shown, at full
+   width. Its fill is the playing video's currentTime / duration. The "01 / 02" counter goes with it. */
+.home-cards .home-documentaries .home-documentaries__bar:not(.home-documentaries__bar--active) { display: none !important; }
+.home-cards .home-documentaries .home-documentaries__bar--timed:before { animation-duration: 9s !important; }
+.home-cards .home-documentaries .home-documentaries__counter { display: none !important; }
+
+/* Language pill as a segmented switch (owner, 2026-11-26: "just EN and IT, a bit bigger"). Only the top-right
+   pill (.language-toggle) changes; the footer's plain switch is left as it was. One glass capsule, 48px tall, two
+   pill segments; the current language is the white segment with a black label, like the site's white button.
+   Same look for the FAQ / documentaries top-bar copy of the pill (.top-bar). The fixed pill on inner pages keeps its
+   blurred dark fill, made a little deeper so the white label stays readable over light surfaces. */
+.language-toggle:not(.language-toggle--home) .language-switch--glass { background-color: #000000a6; }
+:is(.language-toggle, .top-bar) .language-switch--glass {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 48px;
+  padding: 4px;
+  border-radius: 7.5rem;
+  flex-shrink: 0;
+}
+:is(.language-toggle, .top-bar) .language-switch__svg { display: none !important; }
+:is(.language-toggle, .top-bar) .language-switch__link:not(:last-of-type):after { content: none !important; display: none !important; }
+:is(.language-toggle, .top-bar) .language-switch__link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 7.5rem;
+  background-color: transparent;
+  color: #ffffffd9;
+  text-decoration: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: background-color .8s cubic-bezier(.22, 1, .36, 1), color .8s cubic-bezier(.22, 1, .36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+:is(.language-toggle, .top-bar) .language-switch__label {
+  font-size: 12px;
+  letter-spacing: .08em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+:is(.language-toggle, .top-bar) .language-switch__link--active { background-color: #fff; color: #000; }
+@media (hover: hover) and (pointer: fine) {
+  :is(.language-toggle, .top-bar) .language-switch__link:not(.language-switch__link--active):hover { background-color: #ffffff47; color: #fff; }
+}
+:is(.language-toggle, .top-bar) .language-switch__link:focus { outline: none; }
+:is(.language-toggle, .top-bar) .language-switch__link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+:is(.language-toggle, .top-bar) .language-switch__link:not(.language-switch__link--active):focus-visible { background-color: #ffffff24; color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.language-toggle, .top-bar) .language-switch__link { transition: none; }
+}
+
+/* Appointment overlay: the appointment page is dark, so the layer behind its iframe is black. */
+.rs-book, .rs-book__frame { background: #000; }
+
+/* Top card "Book now" pill (owner, 2026-11-26: "make this bigger here for Book now, and surprise me").
+   The site's white button, bigger: #fff fill, black label and arrow, no ring. 60px from 1024px, 56px below.
+   Hover (fine pointers): the arrow leaves through the top right and its twin (a path replica-scope.js adds to the
+   same svg, .rs-arr) comes in from the bottom left. Pulse: replica-scope.js sets [data-rs-pulse] when the clip
+   reaches its closing logo frame; one white ring grows ~14px out of the pill's edge and fades while the pill lifts. */
+.home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark {
+  position: relative;
+  box-sizing: border-box;
+  height: 56px;
+  padding: 0 2.8rem !important;
+  column-gap: 1.2rem;
+  justify-content: center;
+  background-color: #fff !important;
+  color: #000 !important;
+  box-shadow: none !important;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: background-color .8s cubic-bezier(.22, 1, .36, 1), transform .8s cubic-bezier(.22, 1, .36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (min-width: 1024px) {
+  .home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark { height: 60px; padding: 0 3.2rem !important; }
+}
+.home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark .btn__inner {
+  font-size: 1.4rem !important;
+  letter-spacing: .06em !important;
+  line-height: 1 !important;
+  color: #000;
+  white-space: nowrap;
+}
+.home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark .btn__svg {
+  width: 1.1rem !important;
+  height: 1.1rem !important;
+  flex-shrink: 0;
+  overflow: hidden;
+  color: #000;
+}
+.home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark .btn__svg path {
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+.home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark .btn__svg path.rs-arr { transform: translate(-8px, 8px); }
+@media (hover: hover) and (pointer: fine) {
+  .home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark:hover { background-color: #ffffffd9 !important; }
+  .home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark:hover .btn__svg.rs-arrows path { transform: translate(8px, -8px); }
+  .home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark:hover .btn__svg.rs-arrows path.rs-arr { transform: translate(0, 0); }
+}
+.home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark:active { transform: scale(.98); transition-duration: .2s; }
+.home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark:focus { outline: 2px solid transparent; }
+.home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 420px) {
+  .home-cards .home-documentaries .home-documentaries__bottom > .btn.btn--dark { flex: 1 0 100% !important; width: 100%; }
+}
+
+/* the pulse */
+.home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 7.5rem;
+  border: 2px solid #fff;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(var(--rs-sx, .9), var(--rs-sy, .7));
+}
+.home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark[data-rs-pulse] { animation: rs-pill-lift .9s cubic-bezier(.22, 1, .36, 1); }
+.home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark[data-rs-pulse]::after { animation: rs-pill-ring .9s cubic-bezier(.22, 1, .36, 1); }
+@keyframes rs-pill-lift {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+@keyframes rs-pill-ring {
+  0% { opacity: 1; transform: scale(var(--rs-sx, .9), var(--rs-sy, .7)); }
+  30% { opacity: .85; }
+  100% { opacity: 0; transform: scale(1, 1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark,
+  .home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark .btn__svg path { transition: none !important; }
+  .home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark[data-rs-pulse],
+  .home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark[data-rs-pulse]::after { animation: none !important; }
+}
+
+/* ---- Sure fixes (2026-11-26) ------------------------------------------------------------------ */
+/* Chapters below 1024px: the reading-progress ring sits LEFT of the language switch (switch: 20px from the right,
+   103px wide, 48px tall at top 100px; the ring is 40px + its 3px stroke halo, centred on it at top 104px), 10px apart.
+   Hidden state: off the right edge as before. */
+@media (max-width: 1023.98px) {
+  .scroll-progress { right: 136px; transform: translate(calc(100% + 14rem)); }
+  .scroll-progress.scroll-progress--visible { transform: translate(0); }
+}
+/* 320px: only ~62px between "Chapters" and the switch: 8px each side instead of 10px */
+@media (max-width: 343.98px) {
+  .scroll-progress { right: 134px; }
+}
+/* Desktop chapter end: the "Next" label clears the language switch (switch left edge = 100% - 4.878svh - 103px)
+   by 12px; it only moves left when its centred place would reach the switch. */
+@media (min-width: 1024px) {
+  .chapter-footer__recirc-label { transform: translate(min(-50%, calc(-100% - 118px + 14.6341svh))); }
+}
+/* Phones: the pulse ring grows 8px (the progress line is 12px under the pill) */
+@media (max-width: 420px) {
+  .home-cards .home-documentaries .home-documentaries__bottom .btn.btn--dark::after { inset: -8px; }
+}
+/* FAQ / documentaries top bar: the switch matches the 42px "Home" pill */
+.top-bar .language-switch--glass { height: 42px; padding: 3px; }
+.top-bar .language-switch__link { height: 36px; }
+/* Reduced motion: the card's video does not play, so its progress line would never fill */
+@media (prefers-reduced-motion: reduce) {
+  .home-cards .home-documentaries .home-documentaries__progress { visibility: hidden; }
+}
+
+/* Menu card, treatment words (2026-11-26 menu round): replica-scope.js sizes each word to the wide slice; when a word
+   would need less than 9.5px (the narrowest phones) no slice shows a word and the numerals stay. */
+.home-louvre[data-rs-nowords] .home-louvre__word { display: none !important; }
+
+/* Appointment layer: the form's page did not load (replica-scope.js, .rs-book__fail). A black bar over the top of the
+   layer: the message, the call link (the site's white pill) and Close (outlined pill); it wraps on narrow phones. */
+.rs-book__fail {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) 14px calc(16px + env(safe-area-inset-left, 0px));
+  background: #000;
+  border-bottom: 1px solid #ffffff33;
+  color: #fff;
+  font-family: EssentielleWeb, sans-serif;
+  font-size: 15px;
+  line-height: 1.35;
+  letter-spacing: .02em;
+  text-align: left;
+}
+.rs-book__fail-msg { flex: 1 1 100%; margin: 0; }
+@media (min-width: 600px) { .rs-book__fail-msg { flex: 1 1 auto; } }
+.rs-book__fail-call,
+.rs-book__fail-close {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 16px;
+  border-radius: 120px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.rs-book__fail-call { background: #fff; color: #000; border: 1px solid #fff; }
+.rs-book__fail-close { background: transparent; color: #fff; border: 1px solid #ffffffb3; }
+@media (hover: hover) and (pointer: fine) {
+  .rs-book__fail-call:hover { background: #ffffffd9; }
+  .rs-book__fail-close:hover { background: #ffffff24; }
+}
+.rs-book__fail-call:focus, .rs-book__fail-close:focus { outline: none; }
+.rs-book__fail-call:focus-visible, .rs-book__fail-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Menu card, eight slices (six treatments, the studio, contact): the last two open their page; tighter on phones so
+   every numeral fits its slice */
+.home-louvre__slice[data-rs-go] { cursor: pointer; }
+.home-louvre__num svg { display: block; width: .82em; height: .82em; margin: .09em 0; }
+@media (max-width: 480px) {
+  .home-louvre__mini { column-gap: 4px; }
+  .home-louvre__cap { left: 5px; right: 3px; bottom: 8px; }
+  .home-louvre__num { font-size: 11.5px; letter-spacing: -.01em; }
+}
+@media (max-width: 360px) {
+  .home-louvre__cap { left: 3px; right: 2px; }
+  .home-louvre__num { font-size: 10px; }
+}
+
+/* ---- Service pages = the app's chapter pages (2026-11-27) --------------------------------------------------------
+   Compiled in, so not reworded by the content data (build/site-gen/chapters.py):
+   1. the newspaper brand studio's logo lockup (an SVG of the article component, viewBox 0 0 320 47) under the hero's
+      "Read the article" pill and at the top of the article layer: hidden;
+   2. the footer row's COOKIES button (no href, no script behind it: dead) on the phone-width footer of these pages;
+   3. Italian titles: the app's wider box for the second locale is written for [lang=fr]; our pages say lang="it". */
+.chapter-hero__article-cta-svg,
+.article-modal__svg { display: none !important; }
+.chapter-footer .footer__list-item:has(> .optanon-show-settings),
+.chapter-footer .footer .optanon-show-settings { display: none !important; }
+@media (max-width: 1023px) { [lang=it] .chapter-hero__title { max-width: 30rem; } }
+@media (max-width: 767px) { [lang=it] .nav-item-number__svg { height: 3.7rem; } }
+
+/* ---- Service pages, last fixes (2026-11-27 night) -----------------------------------------------------------------
+   1. Keyboard focus: the app's reset gives every button "outline: 0", so the Menu pill, Scroll to read, the booking
+      block's Book button, the quiz cards and the Read button of the next-treatment card showed no focus at all. A
+      two-tone ring (black inside, white outside) reads on the dark and on the light blocks; only for keyboard focus
+      (:focus-visible), so nothing changes for a mouse or a finger. */
+:is(.nav-toggle, .chapter, .article-modal) button:focus-visible,
+.chapter a.module-podcast__fig-wrapper:focus-visible {
+  outline: 2px solid #fff !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px #000 !important;
+}
+/* 2. Phones narrower than 390 px (320-389): the price figure is 160 px type in a square card as wide as the screen
+      minus 40 px; "€00" (342 px) ran past the card and the window on both sides at 320. Below 390 px it follows the
+      window width (156 px type at 389, 128 at 320); from 390 px up nothing changes. Same for the 4-character size. */
+@media (max-width: 389.98px) {
+  .chapter .module-stats__title { font-size: 40vw; }
+  .chapter .module-stats__title--long { font-size: 32.5vw; }
+}
+/* 3. Phones narrower than 390 px: the two text columns of the "standalone text" block have a fixed 320 px width
+      (inherited from the original design), so at 320 px their lines ran 35 px past the window. Below 390 px the
+      column is the window minus 70 px (the block's 35 px margins); from 390 px up it stays 320 px. */
+@media (max-width: 389.98px) {
+  .chapter .module-text__copy { width: calc(100vw - 7rem); }
+}
+
+/* ---- Italian title on the first screen of a treatment page (lead, 2026-11-27) -------------------------------------
+   The title box is 8 em wide from 1024 px up and 300 px below (the original's French rule, copied for Italian above).
+   "TRATTAMENTO", the word of the six placeholder titles and of every Italian page label, is 8.6 em wide, so it was cut
+   in two with a hyphen ("TRATTA-" / "MENTO"). Italian pages only:
+   - from 1024 px up the type is 8% smaller (6.7317svh instead of 7.31707svh), so an 11-letter word fits the box;
+   - below 1024 px the box is as wide as the word needs (37rem at most, never wider than the window minus 4rem) and the
+     type follows the window width under 408 px (40 px at 408 and wider, 38 at 390, 30.4 at 320).
+   The number stays on its own line; longer words still break at their soft hyphen. English pages are untouched. */
+@media (width >= 1024px) { html[lang=it] .chapter-hero__title { font-size: 6.7317svh; } }
+@media (width <= 1023px) { html[lang=it] .chapter-hero__title { max-width: min(37rem, calc(100vw - 4rem)); font-size: min(4rem, calc((100vw - 4rem) / 9.2)); } }
+
+/* ---- Language capsule removed (owner, 2026-11-27: "take this off") -------------------------------------------------
+   The EN | IT capsule is hidden on every compiled-app page (home, treatment pages). The element stays in the page (the
+   app keeps its links up to date). On phones the reading-progress ring takes its place at the right end of the row. */
+.language-toggle { display: none !important; }
+@media (max-width: 1023.98px) { .scroll-progress { right: 20px !important; } }

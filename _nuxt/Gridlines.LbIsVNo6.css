@@ -1,0 +1,1 @@
+.gridlines{pointer-events:none;z-index:9999;width:auto;display:none;position:fixed;inset:0}.gridlines--visible{display:grid}.gridlines div{height:100%}.gridlines div:nth-child(odd){background-color:#7fff0033}.gridlines div:nth-child(2n){background-color:#7fff001a}

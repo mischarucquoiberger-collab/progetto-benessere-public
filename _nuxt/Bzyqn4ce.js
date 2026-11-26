@@ -1,0 +1,1 @@
+import{r as e,t}from"./D11mhInV.js";import{n}from"./7MoMP9oF.js";var r=()=>{let{locale:r}=n();return e(`films-${r.value}`,()=>t(`films`).where(`_locale`,`=`,r.value).order(`stem`,`ASC`).all())};export{r as t};

@@ -1,0 +1,1 @@
+var e=e=>e?.replace(/ en soi/g,` en&nbsp;soi`).replace(/([A-Za-zÀ-ÿ]+-(?:ils?|elles?|on|nous|vous))(?![A-Za-zÀ-ÿ-])/g,`<span style="white-space:nowrap">$1</span>`).replace(/<br\s*\/?>(?=and )/g,` <br class="br-wide">`);export{e as t};

@@ -1,0 +1,1 @@
+import{B as e,I as t,p as n}from"./DOTkGBt1.js";import{t as r}from"#entry";var i={};function a(r,i){return t(),n(`tbody`,null,[e(r.$slots,`default`)])}var o=Object.assign(r(i,[[`render`,a]]),{__name:`ProseTbody`});export{o as default};
